@@ -150,7 +150,7 @@ services:
 
   # Vault - Gestión de Credenciales
   vault:
-    image: vault:latest
+    image: vault:1.13.3
     container_name: vault
     ports:
       - "8200:8200"
