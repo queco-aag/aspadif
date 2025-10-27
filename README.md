@@ -96,3 +96,84 @@ make open-grafana  # Abrir Grafana
 7. Escanear vulnerabilidades
 ## 📄 Licencia
 Este proyecto es un template de infraestructura. Cada servicio tiene su propia licencia.
+# 🚀 Common Services Platform
+
+Plataforma de servicios comunes con Docker Compose, incluyendo Traefik, Prometheus, Grafana, Hazelcast, y más.
+
+## ⚡ Inicio Rápido
+
+### Levantar todos los servicios:
+```bash
+sudo make up
+```
+
+### Detener todos los servicios:
+```bash
+sudo make down
+```
+
+### Reiniciar todos los servicios (replegar y volver a levantar):
+```bash
+sudo make restart
+```
+
+## 📚 Documentación
+
+- **[INDEX.md](INDEX.md)** - Índice completo de documentación y scripts
+- **[QUICKSTART.md](QUICKSTART.md)** - Guía rápida de inicio
+- **[RESUMEN_SOLUCION.txt](RESUMEN_SOLUCION.txt)** - Resumen de la solución aplicada
+- **[SOLUCION_TRAEFIK.md](SOLUCION_TRAEFIK.md)** - Solución detallada del problema de Traefik
+
+## 🔧 Comandos Disponibles
+
+```bash
+make help          # Ver todos los comandos
+make up            # Levantar servicios
+make down          # Detener servicios
+make restart       # Reiniciar servicios
+make logs          # Ver logs
+make ps            # Listar contenedores
+make health        # Health check
+```
+
+## 🌐 Servicios Disponibles
+
+| Servicio | URL | Puerto |
+|----------|-----|--------|
+| Traefik Dashboard | http://localhost:8080 | 8080 |
+| Prometheus | http://localhost:9090 | 9090 |
+| Grafana | http://localhost:3000 | 3000 |
+| RabbitMQ | http://localhost:15672 | 15672 |
+| Jenkins | http://localhost:8081 | 8081 |
+| Jira | http://localhost:8083 | 8083 |
+| Vault | http://localhost:8200 | 8200 |
+| Elasticsearch | http://localhost:9200 | 9200 |
+
+## 🛠️ Scripts Útiles
+
+- `./diagnostico.sh` - Diagnóstico completo del sistema
+- `./fix-traefik.sh` - Reparar Traefik automáticamente
+- `./health-check.sh` - Verificar salud de servicios
+- `./verify-config.sh` - Verificar archivos de configuración
+- `./backup.sh` - Crear backup de volúmenes
+
+## 🔍 Solución de Problemas
+
+### Si Traefik tiene errores:
+```bash
+./fix-traefik.sh
+```
+
+### Ver diagnóstico completo:
+```bash
+./diagnostico.sh
+```
+
+### Ver logs de un servicio:
+```bash
+sudo docker logs traefik -f
+```
+
+## 📖 Más Información
+
+Consulta **[INDEX.md](INDEX.md)** para la documentación completa.

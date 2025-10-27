@@ -4,107 +4,23 @@
            xsi:schemaLocation="http://www.hazelcast.com/schema/config
            http://www.hazelcast.com/schema/config/hazelcast-config-5.3.xsd">
 
-    <cluster-name>platform-cluster</cluster-name>
+    <cluster-name>dev</cluster-name>
 
     <network>
         <port auto-increment="true" port-count="100">5701</port>
-        <outbound-ports>
-            <ports>0</ports>
-        </outbound-ports>
         <join>
             <multicast enabled="false"/>
             <tcp-ip enabled="true">
                 <interface>127.0.0.1</interface>
-                <member-list>
-                    <member>hazelcast</member>
-                </member-list>
             </tcp-ip>
         </join>
     </network>
 
     <map name="default">
-        <in-memory-format>BINARY</in-memory-format>
-        <backup-count>1</backup-count>
-        <async-backup-count>0</async-backup-count>
         <time-to-live-seconds>0</time-to-live-seconds>
         <max-idle-seconds>0</max-idle-seconds>
-        <eviction eviction-policy="LRU" max-size-policy="PER_NODE" size="10000"/>
+        <eviction eviction-policy="NONE" max-size-policy="PER_NODE" size="0"/>
     </map>
 
-    <management-center scripting-enabled="false"/>
-
 </hazelcast>
-global:
-  scrape_interval: 15s
-  evaluation_interval: 15s
-  external_labels:
-    cluster: 'platform-cluster'
-    replica: '1'
-
-# Alertmanager configuration
-alerting:
-  alertmanagers:
-    - static_configs:
-        - targets: []
-
-# Load rules once and periodically evaluate them
-rule_files:
-  # - "alert_rules.yml"
-
-# Scrape configurations
-scrape_configs:
-  # Prometheus itself
-  - job_name: 'prometheus'
-    static_configs:
-      - targets: ['localhost:9090']
-
-  # Node Exporter - Métricas del sistema
-  - job_name: 'node-exporter'
-    static_configs:
-      - targets: ['node-exporter:9100']
-
-  # cAdvisor - Métricas de contenedores
-  - job_name: 'cadvisor'
-    static_configs:
-      - targets: ['cadvisor:8080']
-
-  # Traefik metrics
-  - job_name: 'traefik'
-    static_configs:
-      - targets: ['traefik:8080']
-
-  # Kafka metrics (if exposed)
-  - job_name: 'kafka'
-    static_configs:
-      - targets: ['kafka:9092']
-
-  # RabbitMQ metrics
-  - job_name: 'rabbitmq'
-    static_configs:
-      - targets: ['rabbitmq:15672']
-    metrics_path: '/api/metrics'
-    basic_auth:
-      username: 'platform_user'
-      password: 'platform_password'
-
-  # PostgreSQL exporter (optional - requires separate exporter)
-  # - job_name: 'postgresql'
-  #   static_configs:
-  #     - targets: ['postgres-exporter:9187']
-
-  # MongoDB exporter (optional - requires separate exporter)
-  # - job_name: 'mongodb'
-  #   static_configs:
-  #     - targets: ['mongodb-exporter:9216']
-
-  # Elasticsearch
-  - job_name: 'elasticsearch'
-    static_configs:
-      - targets: ['elasticsearch:9200']
-    metrics_path: '/_prometheus/metrics'
-
-  # Hazelcast metrics (if exposed)
-  - job_name: 'hazelcast'
-    static_configs:
-      - targets: ['hazelcast:5701']
 

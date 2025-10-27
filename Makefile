@@ -1,65 +1,62 @@
-.PHONY: help up down ps logs health backup init
+.PHONY: help up down restart rebuild logs ps clean health deploy-docker deploy-k8s backup verify
 
-help: ## Muestra ayuda
-	@echo "Comandos disponibles:"
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
+help: ## Muestra esta ayuda
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
-up: ## Inicia todos los servicios
+up: ## Levanta todos los contenedores
 	docker-compose up -d
+	@echo "✓ Contenedores levantados"
 
-down: ## Detiene todos los servicios
+down: ## Detiene y elimina todos los contenedores
 	docker-compose down
+	@echo "✓ Contenedores detenidos y eliminados"
 
-down-volumes: ## Detiene y elimina volúmenes
-	docker-compose down -v
+restart: down up ## Detiene y vuelve a levantar todos los contenedores
+	@echo "✓ Contenedores reiniciados"
 
-ps: ## Estado de servicios
-	docker-compose ps
+rebuild: ## Reconstruye y levanta todos los contenedores
+	docker-compose down
+	docker-compose build --no-cache
+	docker-compose up -d
+	@echo "✓ Contenedores reconstruidos y levantados"
 
-logs: ## Ver logs
+logs: ## Muestra los logs de todos los contenedores
 	docker-compose logs -f
 
-up-db: ## Solo bases de datos
-	docker-compose up -d postgresql mongodb
+logs-%: ## Muestra los logs de un contenedor específico (ej: make logs-traefik)
+	docker-compose logs -f $*
 
-up-messaging: ## Solo mensajería
-	docker-compose up -d zookeeper kafka rabbitmq
+ps: ## Lista todos los contenedores en ejecución
+	docker-compose ps
 
-up-monitoring: ## Solo monitoreo
-	docker-compose up -d prometheus grafana node-exporter cadvisor
+clean: ## Limpia contenedores, volúmenes y redes
+	docker-compose down -v --remove-orphans
+	@echo "✓ Limpieza completa realizada"
 
-health: ## Verificar salud
-	@chmod +x health-check.sh
+health: ## Ejecuta el health check
 	./health-check.sh
 
-backup: ## Backup de datos
-	@chmod +x backup.sh
-	./backup.sh
+deploy-docker: ## Despliega con Docker Compose
+	./deploy-docker.sh
 
-init: ## Inicializar entorno
-	@cp .env.example .env 2>/dev/null || true
-	@mkdir -p config/{hazelcast,prometheus,traefik,grafana/provisioning/{datasources,dashboards}} backups logs
-	@chmod +x *.sh
-	@echo "✓ Entorno inicializado"
-
-k8s-deploy: ## Desplegar en Kubernetes
-	@chmod +x deploy-k8s.sh
+deploy-k8s: ## Despliega en Kubernetes
 	./deploy-k8s.sh
 
-k8s-status: ## Estado en Kubernetes
-	kubectl get all -n platform
+backup: ## Crea un backup
+	./backup.sh
 
-open-grafana: ## Abrir Grafana
-	@xdg-open http://localhost:3000 2>/dev/null || open http://localhost:3000 || echo "http://localhost:3000"
+verify: ## Verifica la instalación
+	./verify.sh
 
-open-jenkins: ## Abrir Jenkins
-	@xdg-open http://localhost:8080 2>/dev/null || open http://localhost:8080 || echo "http://localhost:8080"
+stop: ## Detiene todos los contenedores sin eliminarlos
+	docker-compose stop
+	@echo "✓ Contenedores detenidos"
 
-info: ## Información de la plataforma
-	@echo "URLs:"
-	@echo "  Jenkins:    http://localhost:8080"
-	@echo "  Jira:       http://localhost:8081"
-	@echo "  Grafana:    http://localhost:3000"
-	@echo "  Prometheus: http://localhost:9090"
-	@echo "  Vault:      http://localhost:8200"
+start: ## Inicia los contenedores detenidos
+	docker-compose start
+	@echo "✓ Contenedores iniciados"
+
+pull: ## Descarga las últimas imágenes
+	docker-compose pull
+	@echo "✓ Imágenes actualizadas"
 

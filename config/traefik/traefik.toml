@@ -1,200 +1,34 @@
 [global]
   checkNewVersion = true
   sendAnonymousUsage = false
-
 [log]
   level = "INFO"
-  format = "common"
-
+  filePath = "/var/log/traefik/traefik.log"
+[accessLog]
+  filePath = "/var/log/traefik/access.log"
 [api]
   dashboard = true
   insecure = true
-
-[ping]
-  entryPoint = "web"
-
-[providers.docker]
-  endpoint = "unix:///var/run/docker.sock"
-  exposedByDefault = false
-  network = "platform-network"
-
 [entryPoints]
   [entryPoints.web]
     address = ":80"
-
   [entryPoints.websecure]
     address = ":443"
-
-[metrics.prometheus]
-  buckets = [0.1, 0.3, 1.2, 5.0]
-  addEntryPointsLabels = true
-  addServicesLabels = true
-.PHONY: help up down restart logs ps clean backup health
-
-help: ## Muestra esta ayuda
-	@echo "Comandos disponibles para la plataforma:"
-	@echo ""
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
-	@echo ""
-
-# Docker Compose
-up: ## Inicia todos los servicios
-	@chmod +x deploy-docker.sh
-	docker-compose up -d
-	@echo "Servicios iniciados. Ejecuta 'make ps' para ver el estado."
-
-down: ## Detiene todos los servicios
-	docker-compose down
-
-down-volumes: ## Detiene todos los servicios y elimina volúmenes
-	docker-compose down -v
-
-restart: ## Reinicia todos los servicios
-	docker-compose restart
-
-logs: ## Muestra logs de todos los servicios
-	docker-compose logs -f
-
-ps: ## Muestra el estado de los servicios
-	docker-compose ps
-
-# Servicios individuales
-up-db: ## Inicia solo las bases de datos
-	docker-compose up -d postgresql mongodb
-
-up-messaging: ## Inicia solo servicios de mensajería
-	docker-compose up -d zookeeper kafka rabbitmq
-
-up-monitoring: ## Inicia solo servicios de monitoreo
-	docker-compose up -d prometheus grafana node-exporter cadvisor
-
-up-dev: ## Inicia solo servicios de desarrollo
-	docker-compose up -d jenkins jira
-
-# Logs individuales
-logs-jenkins: ## Logs de Jenkins
-	docker-compose logs -f jenkins
-
-logs-kafka: ## Logs de Kafka
-	docker-compose logs -f kafka
-
-logs-postgres: ## Logs de PostgreSQL
-	docker-compose logs -f postgresql
-
-logs-mongodb: ## Logs de MongoDB
-	docker-compose logs -f mongodb
-
-logs-grafana: ## Logs de Grafana
-	docker-compose logs -f grafana
-
-# Kubernetes
-k8s-deploy: ## Despliega en Kubernetes
-	@chmod +x deploy-k8s.sh
-	./deploy-k8s.sh
-
-k8s-status: ## Muestra el estado en Kubernetes
-	kubectl get all -n platform
-
-k8s-delete: ## Elimina todos los recursos de Kubernetes
-	kubectl delete namespace platform
-
-k8s-logs: ## Muestra logs de un pod (usar POD=nombre)
-	kubectl logs -n platform deployment/$(POD) -f
-
-# Utilidades
-health: ## Verifica el estado de salud de los servicios
-	@chmod +x health-check.sh
-	./health-check.sh
-
-backup: ## Realiza backup de los datos
-	@chmod +x backup.sh
-	./backup.sh
-
-clean: ## Limpia contenedores y volúmenes huérfanos
-	docker system prune -f
-	docker volume prune -f
-
-clean-all: ## Limpia todo (incluyendo imágenes)
-	docker system prune -af
-	docker volume prune -f
-
-# Inicialización
-init: ## Inicializa el entorno (crea .env y directorios)
-	@echo "Inicializando entorno..."
-	@cp .env.example .env 2>/dev/null || true
-	@mkdir -p config/hazelcast config/prometheus config/grafana/provisioning/datasources config/traefik
-	@mkdir -p backups logs
-	@chmod +x *.sh
-	@echo "✓ Entorno inicializado"
-	@echo "  - Edita el archivo .env con tus configuraciones"
-	@echo "  - Ejecuta 'make up' para iniciar los servicios"
-
-# Accesos rápidos
-open-grafana: ## Abre Grafana en el navegador
-	@echo "Abriendo Grafana (admin/admin)..."
-	@xdg-open http://localhost:3000 2>/dev/null || open http://localhost:3000 || echo "URL: http://localhost:3000"
-
-open-jenkins: ## Abre Jenkins en el navegador
-	@echo "Abriendo Jenkins..."
-	@xdg-open http://localhost:8080 2>/dev/null || open http://localhost:8080 || echo "URL: http://localhost:8080"
-
-open-jira: ## Abre Jira en el navegador
-	@echo "Abriendo Jira..."
-	@xdg-open http://localhost:8081 2>/dev/null || open http://localhost:8081 || echo "URL: http://localhost:8081"
-
-open-kibana: ## Abre Kibana en el navegador
-	@echo "Abriendo Kibana..."
-	@xdg-open http://localhost:5601 2>/dev/null || open http://localhost:5601 || echo "URL: http://localhost:5601"
-
-open-rabbitmq: ## Abre RabbitMQ Management en el navegador
-	@echo "Abriendo RabbitMQ (platform_user/platform_password)..."
-	@xdg-open http://localhost:15672 2>/dev/null || open http://localhost:15672 || echo "URL: http://localhost:15672"
-
-open-traefik: ## Abre Traefik Dashboard en el navegador
-	@echo "Abriendo Traefik Dashboard..."
-	@xdg-open http://localhost:8888 2>/dev/null || open http://localhost:8888 || echo "URL: http://localhost:8888"
-
-# Testing
-test-kafka: ## Prueba Kafka creando un topic
-	docker exec -it kafka kafka-topics --create --topic test-topic --bootstrap-server localhost:9092 --if-not-exists
-	docker exec -it kafka kafka-topics --list --bootstrap-server localhost:9092
-
-test-postgres: ## Prueba conexión a PostgreSQL
-	docker exec -it postgresql psql -U platform_user -d platform_db -c "SELECT version();"
-
-test-mongodb: ## Prueba conexión a MongoDB
-	docker exec -it mongodb mongosh --username admin --password admin_password --eval "db.version()"
-
-test-rabbitmq: ## Prueba conexión a RabbitMQ
-	curl -u platform_user:platform_password http://localhost:15672/api/overview
-
-test-vault: ## Prueba conexión a Vault
-	curl http://localhost:8200/v1/sys/health
-
-# Info
-info: ## Muestra información de la plataforma
-	@echo "================================"
-	@echo "Plataforma de Infraestructura"
-	@echo "================================"
-	@echo ""
-	@echo "Servicios disponibles:"
-	@echo "  - Jenkins:          http://localhost:8080"
-	@echo "  - Jira:             http://localhost:8081"
-	@echo "  - Grafana:          http://localhost:3000"
-	@echo "  - Prometheus:       http://localhost:9090"
-	@echo "  - Kibana:           http://localhost:5601"
-	@echo "  - Traefik:          http://localhost:8888"
-	@echo "  - RabbitMQ:         http://localhost:15672"
-	@echo "  - Vault:            http://localhost:8200"
-	@echo ""
-	@echo "Bases de datos:"
-	@echo "  - PostgreSQL:       localhost:5432"
-	@echo "  - MongoDB:          localhost:27017"
-	@echo ""
-	@echo "Mensajería:"
-	@echo "  - Kafka:            localhost:9092"
-	@echo "  - RabbitMQ:         localhost:5672"
-	@echo ""
-	@echo "Ejecuta 'make help' para ver todos los comandos disponibles"
-	@echo ""
-
+  [entryPoints.traefik]
+    address = ":8080"
+[providers]
+  [providers.docker]
+    endpoint = "unix:///var/run/docker.sock"
+    exposedByDefault = false
+    network = "common-network"
+  [providers.file]
+    directory = "/etc/traefik/dynamic"
+    watch = true
+[metrics]
+  [metrics.prometheus]
+    buckets = [0.1, 0.3, 1.2, 5.0]
+    addEntryPointsLabels = true
+    addServicesLabels = true
+    entryPoint = "traefik"
+[ping]
+  entryPoint = "traefik"
