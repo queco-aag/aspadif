@@ -1,0 +1,81 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: person-service
+          uri: lb://person-service
+          predicates:
+            - Path=/api/persons/**
+          filters:
+            - StripPrefix=1
+        - id: sports-service
+          uri: lb://sports-service
+          predicates:
+            - Path=/api/sports/**
+          filters:
+            - StripPrefix=1
+        - id: court-service
+          uri: lb://court-service
+          predicates:
+            - Path=/api/courts/**
+          filters:
+            - StripPrefix=1
+        - id: club-service
+          uri: lb://club-service
+          predicates:
+            - Path=/api/clubs/**
+          filters:
+            - StripPrefix=1
+        - id: reservation-service
+          uri: lb://reservation-service
+          predicates:
+            - Path=/api/reservations/**
+          filters:
+            - StripPrefix=1
+        - id: course-service
+          uri: lb://course-service
+          predicates:
+            - Path=/api/courses/**
+          filters:
+            - StripPrefix=1
+        - id: tournament-service
+          uri: lb://tournament-service
+          predicates:
+            - Path=/api/tournaments/**
+          filters:
+            - StripPrefix=1
+        - id: event-service
+          uri: lb://event-service
+          predicates:
+            - Path=/api/events/**
+          filters:
+            - StripPrefix=1
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway,routes
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html

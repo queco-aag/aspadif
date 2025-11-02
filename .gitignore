@@ -39,3 +39,32 @@ secrets/
 *.pem
 *.crt
 
+# Java/Maven
+backend/**/target/
+backend/**/.mvn/
+backend/**/mvnw
+backend/**/mvnw.cmd
+backend/**/.classpath
+backend/**/.project
+backend/**/.settings/
+*.class
+*.jar
+*.war
+
+# Node/NPM
+frontend/**/node_modules/
+frontend/**/build/
+frontend/**/dist/
+frontend/**/.npm
+frontend/**/package-lock.json
+frontend/**/yarn.lock
+frontend/**/.pnp
+frontend/**/.pnp.js
+
+# Test coverage
+frontend/**/coverage/
+
+# Database files
+*.db
+*.sqlite
+!init-databases.sql
