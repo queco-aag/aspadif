@@ -1,4 +1,37 @@
-# Plataforma de Infraestructura con Docker y Kubernetes
+# Common Platform - Infrastructure & Sports Management System
+
+This platform includes:
+1. **Infrastructure Services** - Complete development and production infrastructure
+2. **Sports Management System** - Microservices application for managing sports clubs
+
+---
+
+## 🏆 Sports Management System (NEW)
+
+A comprehensive microservices-based application for managing sports clubs, including:
+- Person and user management with multiple roles
+- Sports, courts, and club configuration
+- Reservations, courses, tournaments, and events
+
+**Quick Start:**
+- [Sports Management Documentation](./SPORTS_MANAGEMENT_SYSTEM.md)
+- [Jira Features and User Stories](./JIRA_FEATURES.md)
+- [Backend Setup (Java/IntelliJ)](./backend/README.md)
+- [Frontend Setup (React/VSCode)](./frontend/sportsclub-frontend/README.md)
+
+**Run the Application:**
+```bash
+# Start infrastructure services first
+make up
+
+# Start application services
+docker-compose -f docker-compose-app.yml up -d
+```
+
+---
+
+## 🚀 Infrastructure Platform
+
 Esta plataforma incluye todos los servicios necesarios para un entorno de desarrollo y producción completo.
 ## 🚀 Servicios Incluidos
 - **Jenkins**: CI/CD (puerto 8080)
