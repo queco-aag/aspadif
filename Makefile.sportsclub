@@ -1,0 +1,224 @@
+# Sports Club Management System - Makefile
+# Convenience commands for development and deployment
+
+.PHONY: help setup build-backend build-frontend build test clean up down logs status
+
+# Default target
+help:
+	@echo "🏆 Sports Club Management System - Make Commands"
+	@echo "================================================"
+	@echo ""
+	@echo "Setup & Installation:"
+	@echo "  make setup              - Run automated setup script"
+	@echo "  make setup-db           - Create PostgreSQL databases"
+	@echo "  make setup-backend      - Build backend services"
+	@echo "  make setup-frontend     - Install frontend dependencies"
+	@echo ""
+	@echo "Development:"
+	@echo "  make build              - Build all services"
+	@echo "  make build-backend      - Build backend services only"
+	@echo "  make build-frontend     - Build frontend only"
+	@echo "  make test               - Run all tests"
+	@echo "  make test-backend       - Run backend tests"
+	@echo "  make test-frontend      - Run frontend tests"
+	@echo ""
+	@echo "Docker Operations:"
+	@echo "  make up                 - Start all services with Docker"
+	@echo "  make down               - Stop all services"
+	@echo "  make restart            - Restart all services"
+	@echo "  make logs               - View logs (all services)"
+	@echo "  make logs-service SVC=<name> - View logs for specific service"
+	@echo "  make status             - Show service status"
+	@echo ""
+	@echo "Cleanup:"
+	@echo "  make clean              - Clean build artifacts"
+	@echo "  make clean-backend      - Clean backend builds"
+	@echo "  make clean-frontend     - Clean frontend builds"
+	@echo "  make clean-all          - Clean everything including Docker volumes"
+	@echo ""
+	@echo "Quick Access:"
+	@echo "  make eureka             - Open Eureka Dashboard"
+	@echo "  make swagger            - Open Swagger UI"
+	@echo "  make frontend           - Open Frontend"
+	@echo ""
+
+# Setup & Installation
+setup:
+	@echo "Running automated setup..."
+	@chmod +x setup-sportsclub.sh
+	@./setup-sportsclub.sh
+
+setup-db:
+	@echo "Creating PostgreSQL databases..."
+	@psql -U postgres -f init-databases.sql
+	@echo "✓ Databases created"
+
+setup-backend:
+	@echo "Building backend services..."
+	@cd backend && mvn clean install -DskipTests
+	@echo "✓ Backend built successfully"
+
+setup-frontend:
+	@echo "Installing frontend dependencies..."
+	@cd frontend/sportsclub-frontend && npm install
+	@echo "✓ Frontend dependencies installed"
+
+# Build Commands
+build: build-backend build-frontend
+	@echo "✓ All services built successfully"
+
+build-backend:
+	@echo "Building backend services..."
+	@cd backend && mvn clean package -DskipTests
+	@echo "✓ Backend built"
+
+build-frontend:
+	@echo "Building frontend..."
+	@cd frontend/sportsclub-frontend && npm run build
+	@echo "✓ Frontend built"
+
+# Test Commands
+test: test-backend test-frontend
+	@echo "✓ All tests completed"
+
+test-backend:
+	@echo "Running backend tests..."
+	@cd backend && mvn test
+	@echo "✓ Backend tests completed"
+
+test-frontend:
+	@echo "Running frontend tests..."
+	@cd frontend/sportsclub-frontend && npm test -- --watchAll=false
+	@echo "✓ Frontend tests completed"
+
+# Docker Operations
+up:
+	@echo "Starting infrastructure services..."
+	@docker-compose up -d
+	@echo "Waiting for infrastructure to initialize..."
+	@sleep 10
+	@echo "Starting application services..."
+	@docker-compose -f docker-compose-app.yml up -d
+	@echo "✓ All services started"
+	@echo ""
+	@echo "Access points:"
+	@echo "  - Eureka: http://localhost:8761"
+	@echo "  - API Gateway: http://localhost:8080"
+	@echo "  - Frontend: http://localhost:3000"
+
+down:
+	@echo "Stopping all services..."
+	@docker-compose -f docker-compose-app.yml down
+	@docker-compose down
+	@echo "✓ All services stopped"
+
+restart: down up
+	@echo "✓ Services restarted"
+
+logs:
+	@docker-compose -f docker-compose-app.yml logs -f
+
+logs-service:
+	@docker-compose -f docker-compose-app.yml logs -f $(SVC)
+
+status:
+	@echo "=== Infrastructure Services ==="
+	@docker-compose ps
+	@echo ""
+	@echo "=== Application Services ==="
+	@docker-compose -f docker-compose-app.yml ps
+
+# Cleanup Commands
+clean: clean-backend clean-frontend
+	@echo "✓ Cleaned all build artifacts"
+
+clean-backend:
+	@echo "Cleaning backend builds..."
+	@cd backend && mvn clean
+	@echo "✓ Backend cleaned"
+
+clean-frontend:
+	@echo "Cleaning frontend builds..."
+	@cd frontend/sportsclub-frontend && rm -rf build node_modules
+	@echo "✓ Frontend cleaned"
+
+clean-all: clean
+	@echo "Removing Docker volumes..."
+	@docker-compose -f docker-compose-app.yml down -v
+	@docker-compose down -v
+	@echo "✓ All cleaned including Docker volumes"
+
+# Quick Access Commands
+eureka:
+	@echo "Opening Eureka Dashboard..."
+	@open http://localhost:8761 || xdg-open http://localhost:8761 || echo "Open http://localhost:8761 in your browser"
+
+swagger:
+	@echo "Opening Swagger UI..."
+	@open http://localhost:8080/swagger-ui.html || xdg-open http://localhost:8080/swagger-ui.html || echo "Open http://localhost:8080/swagger-ui.html in your browser"
+
+frontend:
+	@echo "Opening Frontend..."
+	@open http://localhost:3000 || xdg-open http://localhost:3000 || echo "Open http://localhost:3000 in your browser"
+
+# Development helpers
+dev-backend:
+	@echo "Starting backend in development mode..."
+	@echo "Open IntelliJ and run services from there"
+	@echo "Order: discovery-service → config-server → api-gateway → business services"
+
+dev-frontend:
+	@echo "Starting frontend in development mode..."
+	@cd frontend/sportsclub-frontend && npm start
+
+# Database helpers
+db-create: setup-db
+
+db-drop:
+	@echo "WARNING: This will drop all databases!"
+	@read -p "Are you sure? [y/N] " -n 1 -r; \
+	echo; \
+	if [[ $$REPLY =~ ^[Yy]$$ ]]; then \
+		psql -U postgres -c "DROP DATABASE IF EXISTS sportsclub_person;"; \
+		psql -U postgres -c "DROP DATABASE IF EXISTS sportsclub_sports;"; \
+		psql -U postgres -c "DROP DATABASE IF EXISTS sportsclub_court;"; \
+		psql -U postgres -c "DROP DATABASE IF EXISTS sportsclub_club;"; \
+		psql -U postgres -c "DROP DATABASE IF EXISTS sportsclub_reservation;"; \
+		psql -U postgres -c "DROP DATABASE IF EXISTS sportsclub_course;"; \
+		psql -U postgres -c "DROP DATABASE IF EXISTS sportsclub_tournament;"; \
+		psql -U postgres -c "DROP DATABASE IF EXISTS sportsclub_event;"; \
+		echo "✓ All databases dropped"; \
+	fi
+
+db-reset: db-drop db-create
+	@echo "✓ Databases reset"
+
+# Info commands
+info:
+	@echo "=== Sports Club Management System ==="
+	@echo ""
+	@echo "Services:"
+	@echo "  Backend:  11 microservices"
+	@echo "  Frontend: React + PrimeReact"
+	@echo ""
+	@echo "Ports:"
+	@echo "  8761 - Eureka Dashboard"
+	@echo "  8888 - Config Server"
+	@echo "  8080 - API Gateway"
+	@echo "  8081-8088 - Business Services"
+	@echo "  3000 - Frontend"
+	@echo "  5432 - PostgreSQL"
+	@echo ""
+	@echo "Documentation:"
+	@echo "  SPORTSCLUB_INDEX.md - Documentation index"
+	@echo "  QUICKSTART_SPORTSCLUB.md - Quick start guide"
+	@echo "  make help - This help"
+
+version:
+	@echo "Sports Club Management System v1.0.0"
+	@echo ""
+	@echo "Java:    $$(java -version 2>&1 | head -n 1)"
+	@echo "Maven:   $$(mvn -version 2>&1 | head -n 1)"
+	@echo "Node:    $$(node -v)"
+	@echo "npm:     $$(npm -v)"
+	@echo "Docker:  $$(docker --version)"
