@@ -1,8 +1,30 @@
 # Common Platform - Infrastructure & Sports Management System
 
-This platform includes:
+> **⚠️ REPOSITORY SPLIT IN PROGRESS**  
+> This repository contains two separate systems that should be split into separate repositories.  
+> **👉 See [SPLIT_README.md](SPLIT_README.md) for migration guide and instructions.**
+
+This platform currently includes:
 1. **Infrastructure Services** - Complete development and production infrastructure
 2. **Sports Management System** - Microservices application for managing sports clubs
+
+---
+
+## 🔀 Repository Split Notice
+
+This monorepo is being prepared for splitting into two separate repositories:
+- **Infrastructure Repository** - Platform services only
+- **Sports Management Repository** - Application code only
+
+**Documentation available:**
+- 📖 [SPLIT_README.md](SPLIT_README.md) - Overview and quick start
+- 📋 [QUICK_REFERENCE_SPLIT.md](QUICK_REFERENCE_SPLIT.md) - Quick commands
+- 📚 [MIGRATION_GUIDE.md](MIGRATION_GUIDE.md) - Complete instructions
+- 📝 [REPOSITORY_SPLIT_PLAN.md](REPOSITORY_SPLIT_PLAN.md) - Detailed plan
+
+**Migration scripts:**
+- `scripts/prepare-infrastructure-repo.sh` - Prepare infrastructure repository
+- `scripts/prepare-sportsmanagement-repo.sh` - Prepare sports management repository
 
 ---
 
