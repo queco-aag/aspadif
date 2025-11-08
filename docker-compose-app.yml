@@ -4,8 +4,8 @@ services:
   # Service Discovery
   discovery-service:
     build:
-      context: ./backend/discovery-service
-      dockerfile: Dockerfile
+      context: ./backend
+      dockerfile: discovery-service/Dockerfile
     ports:
       - "8761:8761"
     networks:
@@ -19,8 +19,8 @@ services:
   # Config Server
   config-server:
     build:
-      context: ./backend/config-server
-      dockerfile: Dockerfile
+      context: ./backend
+      dockerfile: config-server/Dockerfile
     ports:
       - "8888:8888"
     networks:
@@ -36,8 +36,8 @@ services:
   # API Gateway
   api-gateway:
     build:
-      context: ./backend/api-gateway
-      dockerfile: Dockerfile
+      context: ./backend
+      dockerfile: api-gateway/Dockerfile
     ports:
       - "8080:8080"
     networks:
@@ -51,8 +51,8 @@ services:
   # Person Service
   person-service:
     build:
-      context: ./backend/person-service
-      dockerfile: Dockerfile
+      context: ./backend
+      dockerfile: person-service/Dockerfile
     ports:
       - "8081:8081"
     networks:
@@ -69,8 +69,8 @@ services:
   # Sports Service
   sports-service:
     build:
-      context: ./backend/sports-service
-      dockerfile: Dockerfile
+      context: ./backend
+      dockerfile: sports-service/Dockerfile
     ports:
       - "8082:8082"
     networks:
@@ -87,8 +87,8 @@ services:
   # Court Service
   court-service:
     build:
-      context: ./backend/court-service
-      dockerfile: Dockerfile
+      context: ./backend
+      dockerfile: court-service/Dockerfile
     ports:
       - "8083:8083"
     networks:
@@ -105,8 +105,8 @@ services:
   # Club Service
   club-service:
     build:
-      context: ./backend/club-service
-      dockerfile: Dockerfile
+      context: ./backend
+      dockerfile: club-service/Dockerfile
     ports:
       - "8084:8084"
     networks:
@@ -123,8 +123,8 @@ services:
   # Reservation Service
   reservation-service:
     build:
-      context: ./backend/reservation-service
-      dockerfile: Dockerfile
+      context: ./backend
+      dockerfile: reservation-service/Dockerfile
     ports:
       - "8085:8085"
     networks:
@@ -141,8 +141,8 @@ services:
   # Course Service
   course-service:
     build:
-      context: ./backend/course-service
-      dockerfile: Dockerfile
+      context: ./backend
+      dockerfile: course-service/Dockerfile
     ports:
       - "8086:8086"
     networks:
@@ -159,8 +159,8 @@ services:
   # Tournament Service
   tournament-service:
     build:
-      context: ./backend/tournament-service
-      dockerfile: Dockerfile
+      context: ./backend
+      dockerfile: tournament-service/Dockerfile
     ports:
       - "8087:8087"
     networks:
@@ -177,8 +177,8 @@ services:
   # Event Service
   event-service:
     build:
-      context: ./backend/event-service
-      dockerfile: Dockerfile
+      context: ./backend
+      dockerfile: event-service/Dockerfile
     ports:
       - "8088:8088"
     networks:
@@ -206,7 +206,7 @@ services:
 
   # PostgreSQL (from existing infrastructure)
   postgres:
-    image: postgres:14-alpine
+    image: postgres:15-alpine
     container_name: sportsclub-postgres
     environment:
       - POSTGRES_USER=platform_user
