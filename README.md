@@ -4,6 +4,7 @@ Complete development and production infrastructure platform with all essential s
 
 ## 🚀 Services Included
 
+- **Keycloak**: Single Sign-On (SSO) and Identity Management (port 8180)
 - **Jenkins**: CI/CD automation (port 8081)
 - **Jira**: Project management (port 8083)
 - **Kafka + Zookeeper**: Distributed messaging (ports 9092-9093, 2181)
@@ -60,6 +61,7 @@ kubectl get all -n platform
 
 ⚠️ **IMPORTANT**: Change in production
 
+- **Keycloak**: admin / admin123
 - **PostgreSQL**: admin / admin123
 - **MongoDB**: admin / admin123
 - **RabbitMQ**: admin / admin123
@@ -69,6 +71,7 @@ kubectl get all -n platform
 
 | Service | URL |
 |---------|-----|
+| **Keycloak (SSO)** | http://localhost:8180 |
 | Traefik | http://localhost:8080 |
 | Jenkins | http://localhost:8081 |
 | Jira | http://localhost:8083 |
@@ -79,6 +82,12 @@ kubectl get all -n platform
 | Elasticsearch | http://localhost:9200 |
 
 ## 📚 Documentation
+
+- [SSO_CONFIGURATION.md](SSO_CONFIGURATION.md) - Single Sign-On setup and integration
+- [SPORTS_SSO_INTEGRATION.md](SPORTS_SSO_INTEGRATION.md) - Sports Management System SSO integration guide
+- [QUICKSTART.md](QUICKSTART.md) - Quick start guide
+- [ARCHITECTURE.md](ARCHITECTURE.md) - System architecture
+- [TROUBLESHOOTING.md](TROUBLESHOOTING.md) - Troubleshooting guide
 
 - [QUICKSTART.md](QUICKSTART.md) - Quick start guide
 - [ARCHITECTURE.md](ARCHITECTURE.md) - System architecture

@@ -5,37 +5,53 @@
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                        TRAEFIK (Load Balancer)                   │
-│                     Ports: 80, 443, 8888                         │
+│                     Ports: 80, 443, 8080                         │
 └────────────────┬─────────────────────────────────────────────────┘
                  │
     ┌────────────┴────────────────┬──────────────────────┐
     │                             │                      │
 ┌───▼──────────────┐  ┌──────────▼────────┐  ┌─────────▼─────────┐
-│   DESARROLLO     │  │    MENSAJERÍA      │  │   MONITOREO       │
+│   AUTENTICACIÓN  │  │    MENSAJERÍA      │  │   MONITOREO       │
 ├──────────────────┤  ├───────────────────┤  ├───────────────────┤
-│ Jenkins   :8080  │  │ Kafka      :9092  │  │ Prometheus :9090  │
-│ Jira      :8081  │  │ RabbitMQ   :5672  │  │ Grafana    :3000  │
-└──────────────────┘  │ Zookeeper  :2181  │  │ Node Exp   :9100  │
-                      └───────────────────┘  │ cAdvisor   :8082  │
-                                             └───────────────────┘
-    ┌────────────┬────────────────┬──────────────────────┐
-    │                             │                      │
-┌───▼──────────────┐  ┌──────────▼────────┐  ┌─────────▼─────────┐
-│   BASES DATOS    │  │   BÚSQUEDA/LOG    │  │   SEGURIDAD       │
+│ Keycloak  :8180  │  │ Kafka      :9092  │  │ Prometheus :9090  │
+│ (SSO Provider)   │  │ RabbitMQ   :5672  │  │ Grafana    :3000  │
+└──────┬───────────┘  │ Zookeeper  :2181  │  │ Node Exp   :9100  │
+       │              └───────────────────┘  │ cAdvisor   :8082  │
+       │                                     └───────────────────┘
+       │ (OpenID Connect / SAML 2.0)
+       │
+┌──────▼───────────┐  ┌───────────────────┐
+│   DESARROLLO     │  │   BASES DATOS     │
+├──────────────────┤  ├───────────────────┤
+│ Jenkins   :8081  │  │ PostgreSQL :5432  │
+│ Jira      :8083  │  │ MongoDB    :27017 │
+└──────────────────┘  └───────────────────┘
+                                │
+    ┌────────────┬──────────────┴──────────────────────┐
+    │                             │                     │
+┌───▼──────────────┐  ┌──────────▼────────┐  ┌────────▼──────────┐
+│ BÚSQUEDA/LOG     │  │   SEGURIDAD       │  │   CACHE           │
 ├──────────────────┤  ├───────────────────┤  ├───────────────────┤
-│ PostgreSQL:5432  │  │ Elasticsearch:9200│  │ Vault      :8200  │
-│ MongoDB   :27017 │  │ Kibana     :5601  │  │                   │
+│ Elasticsearch    │  │ Vault      :8200  │  │ Hazelcast  :5701  │
+│         :9200    │  │                   │  │                   │
 └──────────────────┘  └───────────────────┘  └───────────────────┘
-         │
-    ┌────▼────┐
-    │ CACHE   │
-    ├─────────┤
-    │Hazelcast│
-    │  :5701  │
-    └─────────┘
 ```
 
 ## Flujos de Datos
+
+### 0. Autenticación y Autorización (SSO)
+```
+Usuario → Keycloak → Validación de credenciales
+                │
+                ├──→ Token JWT → Aplicación
+                │
+                └──→ Roles/Permisos → Autorización
+                            │
+                            ├──→ Jenkins (Developer role)
+                            ├──→ Jira (Manager role)
+                            ├──→ Grafana (Admin role)
+                            └──→ Sports Management System (User role)
+```
 
 ### 1. Pipeline CI/CD
 ```
@@ -68,12 +84,18 @@ Aplicación → Vault → Secretos Cifrados
 
 ## Tecnologías por Capa
 
+### Capa de Autenticación y Seguridad
+- **Keycloak**: Single Sign-On (SSO), Identity and Access Management
+- **Vault**: Gestión de secretos y credenciales
+- **OpenID Connect**: Protocolo de autenticación
+- **SAML 2.0**: Protocolo de autenticación empresarial
+
 ### Capa de Presentación
 - **Traefik**: Reverse proxy, load balancer, SSL termination
 - **Grafana**: Visualización de métricas y logs
-- **Kibana**: Análisis de logs
 - **Jenkins UI**: Interface de CI/CD
 - **RabbitMQ Management**: Gestión de colas
+- **Keycloak Admin Console**: Gestión de usuarios y roles
 
 ### Capa de Aplicación
 - **Jenkins**: Automatización CI/CD
@@ -83,41 +105,48 @@ Aplicación → Vault → Secretos Cifrados
 - **Hazelcast**: Cache distribuido
 
 ### Capa de Datos
-- **PostgreSQL**: Base de datos relacional
+- **PostgreSQL**: Base de datos relacional (también usada por Keycloak)
 - **MongoDB**: Base de datos NoSQL
 - **Elasticsearch**: Motor de búsqueda y análisis
-- **Vault**: Gestión de secretos
 
 ### Capa de Observabilidad
 - **Prometheus**: Recolección de métricas
 - **Grafana**: Visualización
-- **Node Exporter**: Métricas del sistema
-- **cAdvisor**: Métricas de contenedores
+- **Keycloak Metrics**: Métricas de autenticación y SSO
 - **Elasticsearch**: Almacenamiento de logs
 
 ## Patrones de Diseño Implementados
 
-### 1. Service Discovery
+### 1. Single Sign-On (SSO)
+Autenticación centralizada mediante Keycloak:
+- Un solo login para todos los servicios
+- Gestión centralizada de usuarios y roles
+- Tokens JWT para autenticación stateless
+- Soporte para protocolos estándar (OpenID Connect, SAML 2.0)
+
+### 2. Service Discovery
 Los servicios se descubren automáticamente mediante:
 - DNS interno de Docker/Kubernetes
 - Traefik service discovery
 
-### 2. Circuit Breaker
+### 3. Circuit Breaker
 Implementable con:
 - Traefik retry policies
 - Application-level circuit breakers
 
-### 3. Centralized Configuration
+### 4. Centralized Configuration
+- Keycloak para configuración de autenticación
 - Vault para secretos
 - ConfigMaps en Kubernetes
 - Variables de entorno
 
-### 4. Observability
-- Métricas: Prometheus
-- Logs: Elasticsearch + Kibana
+### 5. Observability
+- Métricas: Prometheus (incluye métricas de Keycloak)
+- Logs: Elasticsearch
 - Tracing: Preparado para Jaeger/Zipkin
+- Authentication Audit: Keycloak events y audit logs
 
-### 5. Event-Driven Architecture
+### 6. Event-Driven Architecture
 - Kafka para eventos
 - RabbitMQ para mensajes
 - Pub/Sub patterns
@@ -126,6 +155,7 @@ Implementable con:
 
 ### Horizontal Scaling
 Servicios que pueden escalar horizontalmente:
+- Keycloak (con clustering y shared database)
 - Jenkins (workers)
 - Kafka (brokers)
 - Hazelcast (nodos)
@@ -140,12 +170,14 @@ Configurar recursos en:
 ## Alta Disponibilidad
 
 ### Componentes Stateless (fácil HA)
+- Keycloak (con base de datos compartida)
 - Jenkins workers
 - Traefik
 - Prometheus
 - Grafana
 
 ### Componentes Stateful (requiere configuración especial)
+- Keycloak Database (PostgreSQL con replicación)
 - PostgreSQL (streaming replication)
 - MongoDB (replica sets)
 - Kafka (replication factor > 1)
@@ -156,18 +188,33 @@ Configurar recursos en:
 
 ### Niveles de Seguridad
 
-1. **Network Level**
+1. **Authentication Level (NEW)**
+   - Single Sign-On con Keycloak
+   - Autenticación centralizada para todos los servicios
+   - Tokens JWT con expiración configurable
+   - Multi-factor authentication (MFA) disponible
+   - Gestión de sesiones y logout centralizado
+
+2. **Network Level**
    - Network isolation (Docker networks / K8s NetworkPolicies)
    - Traefik como único punto de entrada
 
-2. **Application Level**
-   - Autenticación en cada servicio
-   - RBAC en Jenkins/Jira
+3. **Application Level**
+   - Integración SSO con Keycloak
+   - RBAC gestionado centralmente en Keycloak
+   - Roles: user, admin, developer, manager
    - TLS/SSL en producción
 
-3. **Data Level**
+4. **Data Level**
    - Secretos en Vault
+   - Credenciales de Keycloak en PostgreSQL cifrada
    - Datos cifrados en reposo
+   - Backups cifrados
+
+5. **Infrastructure Level**
+   - Kubernetes RBAC
+   - Pod Security Policies
+   - Image scanning
    - Backups cifrados
 
 4. **Infrastructure Level**
