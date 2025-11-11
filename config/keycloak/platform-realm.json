@@ -1,0 +1,173 @@
+{
+  "realm": "platform",
+  "enabled": true,
+  "displayName": "Platform Realm",
+  "displayNameHtml": "<div class=\"kc-logo-text\"><span>Platform</span></div>",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "maxFailureWaitSeconds": 900,
+  "minimumQuickLoginWaitSeconds": 60,
+  "waitIncrementSeconds": 60,
+  "quickLoginCheckMilliSeconds": 1000,
+  "maxDeltaTimeSeconds": 43200,
+  "failureFactor": 5,
+  "roles": {
+    "realm": [
+      {
+        "name": "user",
+        "description": "Standard user role"
+      },
+      {
+        "name": "admin",
+        "description": "Administrator role"
+      },
+      {
+        "name": "developer",
+        "description": "Developer role with CI/CD access"
+      },
+      {
+        "name": "manager",
+        "description": "Manager role with project management access"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Platform Users",
+      "path": "/Platform Users",
+      "realmRoles": ["user"]
+    },
+    {
+      "name": "Administrators",
+      "path": "/Administrators",
+      "realmRoles": ["admin", "user"]
+    },
+    {
+      "name": "Developers",
+      "path": "/Developers",
+      "realmRoles": ["developer", "user"]
+    },
+    {
+      "name": "Project Managers",
+      "path": "/Project Managers",
+      "realmRoles": ["manager", "user"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "jenkins",
+      "name": "Jenkins CI/CD",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "authorizationServicesEnabled": false,
+      "redirectUris": [
+        "http://localhost:8081/*",
+        "http://jenkins.localhost/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8081",
+        "http://jenkins.localhost"
+      ],
+      "defaultRoles": ["user"]
+    },
+    {
+      "clientId": "jira",
+      "name": "Jira Project Management",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "authorizationServicesEnabled": false,
+      "redirectUris": [
+        "http://localhost:8083/*",
+        "http://jira.localhost/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8083",
+        "http://jira.localhost"
+      ],
+      "defaultRoles": ["user"]
+    },
+    {
+      "clientId": "grafana",
+      "name": "Grafana Monitoring",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "authorizationServicesEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/*",
+        "http://grafana.localhost/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000",
+        "http://grafana.localhost"
+      ],
+      "defaultRoles": ["user"]
+    },
+    {
+      "clientId": "sports-management",
+      "name": "Sports Management System",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "bearerOnly": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "authorizationServicesEnabled": false,
+      "redirectUris": [
+        "http://localhost:3001/*",
+        "http://sports.localhost/*",
+        "https://sports.localhost/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3001",
+        "http://sports.localhost",
+        "https://sports.localhost"
+      ],
+      "defaultRoles": ["user"],
+      "attributes": {
+        "post.logout.redirect.uris": "+",
+        "backchannel.logout.session.required": "true",
+        "backchannel.logout.revoke.offline.tokens": "false"
+      }
+    }
+  ],
+  "defaultRoles": ["user"],
+  "requiredCredentials": ["password"],
+  "passwordPolicy": "length(8) and digits(1) and lowerCase(1) and upperCase(1)",
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyInitialCounter": 0,
+  "otpPolicyDigits": 6,
+  "otpPolicyLookAheadWindow": 1,
+  "otpPolicyPeriod": 30,
+  "attributes": {
+    "frontendUrl": "http://localhost:8180",
+    "adminUrl": "http://localhost:8180",
+    "realm-password-policy": "length(8)"
+  }
+}
