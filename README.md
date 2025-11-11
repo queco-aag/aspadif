@@ -84,8 +84,7 @@ kubectl get all -n platform
 ## 📚 Documentation
 
 - [SSO_CONFIGURATION.md](SSO_CONFIGURATION.md) - Single Sign-On setup and integration
-
-- [SSO_CONFIGURATION.md](SSO_CONFIGURATION.md) - Single Sign-On setup and integration
+- [SPORTS_SSO_INTEGRATION.md](SPORTS_SSO_INTEGRATION.md) - Sports Management System SSO integration guide
 - [QUICKSTART.md](QUICKSTART.md) - Quick start guide
 - [ARCHITECTURE.md](ARCHITECTURE.md) - System architecture
 - [TROUBLESHOOTING.md](TROUBLESHOOTING.md) - Troubleshooting guide
