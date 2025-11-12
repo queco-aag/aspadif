@@ -144,7 +144,7 @@ open http://localhost:3000  # Frontend
 ## ❓ FAQ
 
 **Q: Which repository should this become?**  
-A: This repository is named "Common" which suggests infrastructure. However, you can choose either path using the provided scripts.
+A: This repository is the infrastructure repository. The sports management system would be in a separate repository.
 
 **Q: Will I lose Git history?**  
 A: Using the provided scripts creates a fresh start. See MIGRATION_GUIDE.md Method 3 for preserving history.

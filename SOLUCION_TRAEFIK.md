@@ -39,20 +39,20 @@
 
 ### Opción 1: Usando el Makefile (recomendado)
 ```bash
-cd /home/queco/Workspaces/Common/Common
+cd /path/to/infraestructure
 sudo make restart
 ```
 
 ### Opción 2: Usando docker-compose directamente
 ```bash
-cd /home/queco/Workspaces/Common/Common
+cd /path/to/infraestructure
 sudo docker-compose down
 sudo docker-compose up -d
 ```
 
 ### Opción 3: Usando el script de deploy
 ```bash
-cd /home/queco/Workspaces/Common/Common
+cd /path/to/infraestructure
 sudo ./deploy-docker.sh
 ```
 
@@ -75,7 +75,7 @@ sudo docker-compose logs -f
 
 ### Ejecutar health check:
 ```bash
-cd /home/queco/Workspaces/Common/Common
+cd /path/to/infraestructure
 ./health-check.sh
 ```
 
@@ -118,7 +118,7 @@ curl http://localhost:8080/api/version
 
 ### Script de diagnóstico completo:
 ```bash
-cd /home/queco/Workspaces/Common/Common
+cd /path/to/infraestructure
 ./diagnostico.sh
 ```
 
@@ -133,7 +133,7 @@ Este script verifica:
 
 ### Script de reparación automática de Traefik:
 ```bash
-cd /home/queco/Workspaces/Common/Common
+cd /path/to/infraestructure
 ./fix-traefik.sh
 ```
 

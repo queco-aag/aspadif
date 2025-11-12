@@ -1,10 +1,10 @@
-# Common Services - Guía Rápida
+# Infrastructure Services - Guía Rápida
 
 ## 🚀 Inicio Rápido
 
 ### Levantar todos los servicios:
 ```bash
-cd /home/queco/Workspaces/Common/Common
+cd /path/to/infraestructure
 sudo make up
 ```
 

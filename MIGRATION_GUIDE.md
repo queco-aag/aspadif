@@ -161,41 +161,46 @@ git push -u origin main
 
 1. **Create new repository** on GitHub/GitLab: `sportsmanagement`
 
-2. **Initialize new repository**:
+2. **Clone original repository again** (to preserve files):
+```bash
+git clone <current-repo-url> original-repo
+```
+
+3. **Initialize new sports management repository**:
 ```bash
 mkdir sportsmanagement
 cd sportsmanagement
 git init
 ```
 
-3. **Copy application files** from original repository:
+4. **Copy application files** from original repository:
 ```bash
-# Assuming original repo is at ../Common
-cp -r ../Common/backend .
-cp -r ../Common/frontend .
-cp ../Common/docker-compose-app.yml docker-compose.yml
-cp ../Common/Makefile.sportsclub Makefile
-cp ../Common/init-databases.sql .
-cp ../Common/setup-sportsclub.sh .
+# Copy from the original cloned repository
+cp -r ../original-repo/backend .
+cp -r ../original-repo/frontend .
+cp ../original-repo/docker-compose-app.yml docker-compose.yml
+cp ../original-repo/Makefile.sportsclub Makefile
+cp ../original-repo/init-databases.sql .
+cp ../original-repo/setup-sportsclub.sh .
 ```
 
-4. **Copy and rename documentation**:
+5. **Copy and rename documentation**:
 ```bash
-cp ../Common/SPORTS_MANAGEMENT_SYSTEM.md README.md
-cp ../Common/SPORTSCLUB_INDEX.md INDEX.md
-cp ../Common/QUICKSTART_SPORTSCLUB.md QUICKSTART.md
-cp ../Common/JIRA_FEATURES.md .
-cp ../Common/API_DOCUMENTATION.md .
-cp ../Common/PROJECT_IMPLEMENTATION_SUMMARY.md .
+cp ../original-repo/SPORTS_MANAGEMENT_SYSTEM.md README.md
+cp ../original-repo/SPORTSCLUB_INDEX.md INDEX.md
+cp ../original-repo/QUICKSTART_SPORTSCLUB.md QUICKSTART.md
+cp ../original-repo/JIRA_FEATURES.md .
+cp ../original-repo/API_DOCUMENTATION.md .
+cp ../original-repo/PROJECT_IMPLEMENTATION_SUMMARY.md .
 ```
 
-5. **Create infrastructure connection docs** (see scripts/prepare-sportsmanagement-repo.sh)
+6. **Create infrastructure connection docs** (see scripts/prepare-sportsmanagement-repo.sh)
 
-6. **Create .gitignore** for Java/Node application
+7. **Create .gitignore** for Java/Node application
 
-7. **Create .env.example**
+8. **Create .env.example**
 
-8. **Commit and push**:
+9. **Commit and push**:
 ```bash
 git add .
 git commit -m "Initial commit - Sports Management System"

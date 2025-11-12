@@ -44,7 +44,7 @@ Se ha creado una plataforma completa de infraestructura con Docker y Kubernetes 
 ## 📁 Estructura del Proyecto
 
 ```
-Common/
+infraestructure/
 ├── docker-compose.yml              # Configuración Docker Compose
 ├── Makefile                        # Comandos simplificados
 │
@@ -75,6 +75,7 @@ Common/
 │   ├── prometheus.yaml
 │   └── grafana.yaml
 │
+├── scripts/                        # Scripts de splitting
 ├── deploy-docker.sh                # Script despliegue Docker
 ├── deploy-k8s.sh                   # Script despliegue Kubernetes
 ├── health-check.sh                 # Script verificación salud
@@ -97,7 +98,7 @@ Common/
 
 ```bash
 # 1. Inicializar
-cd /home/queco/Workspaces/Common/Common
+cd /path/to/infraestructure
 make init
 
 # 2. Desplegar todo
