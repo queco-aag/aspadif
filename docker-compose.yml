@@ -67,6 +67,13 @@ services:
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=admin
       - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_AUTH_GENERIC_OAUTH_ENABLED= "true"
+      - GF_AUTH_GENERIC_OAUTH_NAME= "Keycloak"
+      - GF_AUTH_GENERIC_OAUTH_CLIENT_ID= "grafana"
+      - GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET= "eIQJwhA38KstEHUza0NjFRZ4ri0Jzp9W"
+      - GF_AUTH_GENERIC_OAUTH_AUTH_URL= "http://keycloak:8080/realms/platform/protocol/openid-connect/auth"
+      - GF_AUTH_GENERIC_OAUTH_TOKEN_URL= "http://keycloak:8080/realms/platform/protocol/openid-connect/token"
+      - GF_AUTH_GENERIC_OAUTH_API_URL= "http://keycloak:8080/realms/platform/protocol/openid-connect/userinfo"
     networks:
       - common-network
     depends_on:
