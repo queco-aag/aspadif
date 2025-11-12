@@ -4,16 +4,16 @@ Para facilitar el uso de los comandos, puedes instalar los aliases en tu shell.
 
 ## Instalación
 
-Añade esta línea al final de tu archivo `~/.bashrc`:
+Añade esta línea al final de tu archivo `~/.bashrc` (ajusta la ruta al directorio donde clonaste el repositorio):
 
 ```bash
-source /home/queco/Workspaces/Common/Common/aliases.sh
+source /path/to/infraestructure/aliases.sh
 ```
 
 ### Hacerlo automáticamente:
 
 ```bash
-echo "source /home/queco/Workspaces/Common/Common/aliases.sh" >> ~/.bashrc
+echo "source /path/to/infraestructure/aliases.sh" >> ~/.bashrc
 source ~/.bashrc
 ```
 
@@ -60,7 +60,7 @@ alias | grep common
 Si quieres eliminar los aliases, simplemente comenta o elimina la línea en `~/.bashrc`:
 
 ```bash
-# source /home/queco/Workspaces/Common/Common/aliases.sh
+# source /path/to/infraestructure/aliases.sh
 ```
 
 Y recarga tu shell:

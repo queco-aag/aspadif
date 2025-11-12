@@ -1,4 +1,4 @@
-# 📚 Índice de Documentación y Scripts - Proyecto Common
+# 📚 Índice de Documentación y Scripts - Proyecto Infrastructure
 
 ## 📖 Documentación
 
@@ -133,7 +133,7 @@ sudo make logs
 ## 📁 Estructura de Directorios
 
 ```
-Common/
+infraestructure/
 ├── config/                     # Configuraciones
 │   ├── traefik/
 │   ├── prometheus/
@@ -142,7 +142,7 @@ Common/
 ├── logs/                       # Logs de servicios
 ├── backups/                    # Backups
 ├── k8s/                        # Manifiestos de Kubernetes
-├── src/                        # Código fuente (si aplica)
+├── scripts/                    # Scripts de splitting
 ├── *.sh                        # Scripts de gestión
 ├── *.md                        # Documentación
 ├── docker-compose.yml          # Definición de servicios
@@ -181,7 +181,7 @@ sudo usermod -aG docker $USER
 
 ### Instalar aliases
 ```bash
-echo "source /home/queco/Workspaces/Common/Common/aliases.sh" >> ~/.bashrc
+echo "source /path/to/infraestructure/aliases.sh" >> ~/.bashrc
 source ~/.bashrc
 ```
 
