@@ -4,7 +4,7 @@
 
 ### Levantar todos los servicios:
 ```bash
-cd /path/to/infraestructure
+cd /home/queco/Workspaces/platform/infraestructure
 sudo make up
 ```
 

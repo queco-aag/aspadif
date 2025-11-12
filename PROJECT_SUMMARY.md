@@ -98,7 +98,7 @@ infraestructure/
 
 ```bash
 # 1. Inicializar
-cd /path/to/infraestructure
+cd /home/queco/Workspaces/platform/infraestructure
 make init
 
 # 2. Desplegar todo

@@ -181,7 +181,7 @@ sudo usermod -aG docker $USER
 
 ### Instalar aliases
 ```bash
-echo "source /path/to/infraestructure/aliases.sh" >> ~/.bashrc
+echo "source /home/queco/Workspaces/platform/infraestructure/aliases.sh" >> ~/.bashrc
 source ~/.bashrc
 ```
 
