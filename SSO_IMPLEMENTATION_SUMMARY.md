@@ -280,6 +280,40 @@ infraestructure/
 4. Test authentication and authorization
 5. Document any custom configurations
 
+## Common Issues and Solutions
+
+### Issue: "FATAL: database keycloak does not exist"
+
+**Symptoms**:
+- Keycloak fails to start with the error: `FATAL: database "keycloak" does not exist`
+- Error appears in logs: `Failed to obtain JDBC connection`
+- Multiple NullPointerException errors related to Hibernate
+
+**Cause**:
+PostgreSQL container only creates the database specified in `POSTGRES_DB` environment variable. Keycloak expects a database named "keycloak" but it was not created automatically.
+
+**Solution**:
+The infrastructure now includes an automatic database initialization script:
+1. Script location: `config/postgres/init-keycloak-db.sql`
+2. Automatically executed when PostgreSQL starts for the first time
+3. Creates the "keycloak" database if it doesn't exist
+
+**If Issue Persists**:
+If you're using an existing PostgreSQL container, the initialization script only runs on first start. To fix:
+
+```bash
+# Option 1: Recreate the PostgreSQL container
+docker compose down
+docker volume rm infraestructure_postgres-data
+docker compose up -d postgresql
+
+# Option 2: Manually create the database
+docker exec -it postgresql psql -U admin -c "CREATE DATABASE keycloak;"
+
+# Then start Keycloak
+docker compose up -d keycloak
+```
+
 ## Support Resources
 
 - Main SSO Configuration: `SSO_CONFIGURATION.md`

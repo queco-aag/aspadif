@@ -68,3 +68,4 @@ frontend/**/coverage/
 *.db
 *.sqlite
 !init-databases.sql
+!config/postgres/init-keycloak-db.sql
