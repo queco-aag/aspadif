@@ -157,11 +157,16 @@ The platform realm is automatically configured, but you can manually import it:
 ### 5. Configure Service Integration
 
 #### Jenkins Integration
+
+For complete step-by-step instructions, see **[JENKINS_KEYCLOAK_INTEGRATION.md](JENKINS_KEYCLOAK_INTEGRATION.md)**.
+
+Quick summary:
 1. Install Jenkins OpenID Connect plugin
 2. Configure in Jenkins → Manage Jenkins → Configure Global Security
 3. Use Keycloak's OpenID Connect endpoint: `http://keycloak:8080/realms/platform`
 4. Client ID: `jenkins`
-5. Client Secret: (get from Keycloak client configuration)
+5. Client Secret: `jenkins-client-secret-change-in-production` (get from Keycloak client configuration)
+
 
 #### Grafana Integration
 1. Edit Grafana configuration or environment variables:
