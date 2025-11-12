@@ -282,6 +282,48 @@ infraestructure/
 
 ## Common Issues and Solutions
 
+### Issue: "Login failed - Login provider denied login request" in Grafana
+
+**Symptoms**:
+- Grafana SSO login fails with error: "Login failed"
+- Error message: "Login provider denied login request"
+- Users cannot authenticate through Keycloak when accessing Grafana
+
+**Cause**:
+This issue occurs due to incorrect OAuth configuration in docker-compose.yml:
+1. Environment variables have spaces before quotes (e.g., `GF_AUTH_GENERIC_OAUTH_ENABLED= "true"`)
+2. Missing client secret in Keycloak realm configuration for Grafana client
+3. Missing OAuth scopes configuration
+4. Missing redirect URIs for OAuth callback paths
+
+**Solution**:
+The issue has been fixed with the following changes:
+
+1. **Corrected Environment Variables** (docker-compose.yml):
+   - Removed spaces before quotes in all Grafana OAuth environment variables
+   - Added proper OAuth scopes: `GF_AUTH_GENERIC_OAUTH_SCOPES=openid profile email`
+   - Added sign-up configuration: `GF_AUTH_GENERIC_OAUTH_ALLOW_SIGN_UP=true`
+   - Added role mapping: `GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH`
+
+2. **Updated Keycloak Configuration** (config/keycloak/platform-realm.json):
+   - Added client secret for Grafana client
+   - Added OAuth callback redirect URIs: `/login/generic_oauth`
+   - Added protocol mappers for username, email, full name, roles, and groups
+   - Added proper client attributes for token management
+
+**Verification**:
+After applying the fix, restart the services:
+```bash
+docker compose down
+docker compose up -d keycloak grafana
+```
+
+Then test the login:
+1. Access Grafana: http://localhost:3000
+2. Click "Sign in with Keycloak"
+3. Login with Keycloak credentials
+4. You should be redirected back to Grafana successfully
+
 ### Issue: "FATAL: database keycloak does not exist"
 
 **Symptoms**:
