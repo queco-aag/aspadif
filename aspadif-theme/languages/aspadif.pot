@@ -1,0 +1,23 @@
+# Translation template for ASPADIF WordPress Theme
+# Copyright (C) 2026 ASPADIF Team
+# This file is distributed under the same license as the ASPADIF theme.
+msgid ""
+msgstr ""
+"Project-Id-Version: ASPADIF 1.0.0\n"
+"Report-Msgid-Bugs-To: contacto@aspadif.org\n"
+"POT-Creation-Date: 2026-01-02 10:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Note: This is a template file. 
+# To create translations:
+# 1. Use Poedit or similar translation tool
+# 2. Open this file and translate the strings
+# 3. Save as aspadif-{locale}.po (e.g., aspadif-es_ES.po)
+# 4. Generate .mo file
+# 5. Place both .po and .mo files in the languages/ directory

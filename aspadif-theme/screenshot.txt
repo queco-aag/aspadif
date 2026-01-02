@@ -1,0 +1,4 @@
+This is a placeholder for screenshot.png
+The actual screenshot should be 880x660 pixels showing the theme's appearance.
+For now, you can create a simple screenshot using an image editor or taking a screenshot
+of the theme activated on a WordPress installation.
